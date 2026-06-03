@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Números</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <div class="contenedor"> 
+        <h1>Analizador de Números</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label>Ingrese números separados por espacios:</label>
+            <input type="text" name="numeros" required placeholder="Ej: 4 8 15 16 23 42"> 
+            <button type="submit">Procesar</button>
+        </form>
+
+        {% if resultado %}
+        <div class="resultado">
+            <h2>Resultados</h2>
+            <p><strong>Números:</strong> {{ resultado.Numeros|join:", " }}</p>
+            <p><strong>Suma:</strong> {{ resultado.Suma }}</p>
+            <p><strong>Promedio:</strong> {{ resultado.Promedio|floatformat:2 }}</p>
+            <p><strong>Mayor:</strong> {{ resultado.Mayor }}</p>
+            <p><strong>Menor:</strong> {{ resultado.Menor }}</p>
+            <p><strong>Pares:</strong> {{ resultado.Pares|join:", " }}</p>
+            <p><strong>Impares:</strong> {{ resultado.Impares|join:", " }}</p>
+            <p><strong>Cuadrados:</strong> {{ resultado.Cuadrados|join:", " }}</p>
+            <p><strong>Mayores a 10:</strong> {{ resultado.MayoresA10|join:", " }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
